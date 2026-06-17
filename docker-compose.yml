@@ -1,0 +1,14 @@
+services:
+  ec2-api:
+    build: .
+    container_name: ec2-api
+    restart: unless-stopped
+    ports:
+      - "8088:8080"
+    environment:
+      API_TOKEN: "${API_TOKEN:?set API_TOKEN in .env}"
+      AWS_DEFAULT_REGION: "${AWS_DEFAULT_REGION:-ap-northeast-1}"
+      AWS_PROFILE: "${AWS_PROFILE:-default}"
+      ALLOWED_AWS_PROFILES: "${ALLOWED_AWS_PROFILES:-default}"
+    volumes:
+      - /home/cary_yu/.aws:/root/.aws:ro
