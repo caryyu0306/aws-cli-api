@@ -28,10 +28,10 @@
 
 ```mermaid
 flowchart LR
-    Client[n8n / internal tool] -->|HTTP + Bearer token| API[FastAPI container]
-    API -->|subprocess: aws cli| AWSCLI[AWS CLI]
-    AWSCLI -->|read-only mount| Creds[/root/.aws]
-    AWSCLI --> AWS[AWS APIs]
+    Client["n8n / internal tool"] -->|"HTTP + Bearer token"| API["FastAPI container"]
+    API -->|"subprocess: aws cli"| AWSCLI["AWS CLI"]
+    AWSCLI -->|"read-only mount"| Creds["/root/.aws"]
+    AWSCLI --> AWS["AWS APIs"]
 ```
 
 安全設計重點：
